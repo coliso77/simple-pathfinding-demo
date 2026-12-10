@@ -4,7 +4,7 @@ import random
 
 class TileManager:
     def __init__(self):
-        self.grid = [[random.choices([0, 1], weights=[70, 30], k=1)[0] for _ in range(config.world_size[0])] for _ in range(config.world_size[1])]
+        self.grid = [[random.choices([0, 1], weights=[75, 25], k=1)[0] for _ in range(config.world_size[0])] for _ in range(config.world_size[1])]
         self.grid[0][0] = 0  # ensure starting position is walkable
         self.grid[config.world_size[1]-1][config.world_size[0]-1] = 0  # ensure goal position is walkable
         self.update_world_event = pygame.event.Event(config.UPDATE_WORLD)

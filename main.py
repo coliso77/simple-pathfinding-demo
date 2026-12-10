@@ -1,5 +1,6 @@
 # Example file showing a basic pygame "game loop"
 import pygame
+import game
 
 # pygame setup
 pygame.init()
@@ -14,13 +15,9 @@ while running:
         if event.type == pygame.QUIT:
             running = False
 
-    # fill the screen with a color to wipe away anything from last frame
-    screen.fill("purple")
+        game.handle_events(event)
 
-    # RENDER YOUR GAME HERE
-
-    # flip() the display to put your work on screen
-    pygame.display.flip()
+    game.render(screen)
 
     clock.tick(60)  # limits FPS to 60
 

@@ -1,10 +1,11 @@
 # Example file showing a basic pygame "game loop"
 import pygame
 import game
+import config
 
 # pygame setup
 pygame.init()
-screen = pygame.display.set_mode((1280, 720))
+screen = pygame.display.set_mode((config.res_x, config.res_y))
 clock = pygame.time.Clock()
 running = True
 

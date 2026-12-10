@@ -152,6 +152,9 @@ class Pathfinder:
     def find_path(self, start, goal, grid):
         return Pathfinder.types[self.type](start, goal, grid)
 
+    def set_algorithm(self, algorithm):
+        self.type = algorithm
+
     @classmethod
     def get_available_algorithms(cls):
         return list(cls.types.keys())

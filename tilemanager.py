@@ -14,8 +14,8 @@ class TileManager:
 
     def draw(self, screen):
         # get main grid
-        rect = pygame.Rect(0, 0, config.world_size[0]*config.grid_size, config.world_size[1]*config.grid_size)
-        rect.center = screen.get_rect().center
+        rect = pygame.Rect(config.screen_offset[0], config.screen_offset[1], config.world_size[0]*config.grid_size, config.world_size[1]*config.grid_size)
+        # rect.center = screen.get_rect().center
 
         # draw main grid background
         pygame.draw.rect(screen, "lightgrey", rect)
@@ -32,7 +32,7 @@ class TileManager:
 
     def handle_click(self, event, goal):
         # check if clicked
-        if event.type == pygame.MOUSEBUTTONDOWN:
+        if event.type == pygame.MOUSEBUTTONUP:
             if event.button == 1 or event.button == 3:
                 x, y = config.convert_ptg(event.pos[0], event.pos[1])
 

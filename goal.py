@@ -15,7 +15,7 @@ class Goal:
 
     def handle_click(self, event):
         # check if clicked
-        if event.type == pygame.MOUSEBUTTONDOWN:
+        if event.type == pygame.MOUSEBUTTONUP:
             if event.button == 3:
                 x, y = config.convert_ptg(event.pos[0], event.pos[1])
 

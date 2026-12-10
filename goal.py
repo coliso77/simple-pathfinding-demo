@@ -8,7 +8,8 @@ class Goal:
         self.color = (0, 255, 0)  # Green color for the goal
 
     def draw(self, screen):
-        pygame.draw.rect(screen, self.color, (self.x * 25 + config.screen_offset[0] + 2, self.y * 25 + config.screen_offset[1] + 2, 20, 20))
+        rect = pygame.Rect(self.x * config.grid_size + config.screen_offset[0] + 2, self.y * config.grid_size + config.screen_offset[1] + 2, config.grid_size - 4, config.grid_size - 4)
+        pygame.draw.rect(screen, self.color, rect)
 
     def handle_click(self, event):
         # check if clicked
@@ -19,10 +20,10 @@ class Goal:
                 y = event.pos[1] - config.screen_offset[1]
 
                 # check if click is within grid bounds
-                if 0 <= x < config.world_size[0] * 25 and 0 <= y < config.world_size[1] * 25:
+                if 0 <= x < config.world_size[0] * config.grid_size and 0 <= y < config.world_size[1] * config.grid_size:
                     # get index of grid square clicked
-                    x = x // 25
-                    y = y // 25
+                    x = x // config.grid_size
+                    y = y // config.grid_size
 
                     self.x = x
                     self.y = y

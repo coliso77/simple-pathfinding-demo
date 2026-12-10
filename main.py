@@ -17,6 +17,8 @@ while running:
 
         game.handle_events(event)
 
+    game.functionality()
+
     game.render(screen)
 
     clock.tick(60)  # limits FPS to 60

@@ -1,9 +1,11 @@
+import pygame
+
 res_x = 1280 * 3 / 4
 res_y = 720 * 3 / 4
 world_size = (35, 20)
 grid_size = 25
 screen_offset = (round(res_x / 2 - world_size[0] * grid_size / 2), round(res_y / 2 - world_size[1] * grid_size / 2))
-
+UPDATE_WORLD = pygame.event.custom_type()
 
 # grid to pixel conversion
 def convert_gtp(grid_x, grid_y):

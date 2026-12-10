@@ -6,6 +6,7 @@ class Goal:
         self.x = x
         self.y = y
         self.color = (0, 255, 0)  # Green color for the goal
+        self.update_world_event = pygame.event.Event(config.UPDATE_WORLD)
 
     def draw(self, screen):
         x, y = config.convert_gtp(self.x, self.y)
@@ -22,3 +23,4 @@ class Goal:
                 if 0 <= x < config.world_size[0] and 0 <= y < config.world_size[1]:
                     self.x = x
                     self.y = y
+                    pygame.event.post(self.update_world_event)

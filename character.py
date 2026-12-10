@@ -30,18 +30,18 @@ class Character:
             dy = y - self.y
 
             # move in the direction of the goal
-            if dx != 0:
+            if abs(dx) >= self.speed:
                 self.x += abs(dx)/dx *self.speed
-            if dy != 0:
+            if abs(dy) >= self.speed:
                 self.y += abs(dy)/dy *self.speed
 
-            if math.dist((self.x, self.y), (config.convert_gtp(self.path[0][0], self.path[0][1]))) <= 5:
+            if math.dist((self.x, self.y), (config.convert_gtp(self.path[0][0], self.path[0][1]))) <= self.speed:
                 self.path.pop(0)  # remove the first element if it's the current position
 
 
     def bfs(self, goal, grid):
         # get x, y of character in relation to grid
-        x, y = config.convert_ptg(self.x, self.y)
+        x, y = config.convert_ptg(self.x + config.grid_size / 2, self.y + config.grid_size / 2)
 
         queue = deque([(x, y)])
         path = {(x, y): None}

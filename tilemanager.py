@@ -1,9 +1,13 @@
 import pygame
 import config
+import random
 
 class TileManager:
     def __init__(self):
-        self.grid = [[0 for _ in range(config.world_size[0])] for _ in range(config.world_size[1])]
+        self.grid = [[random.choices([0, 1], weights=[70, 30], k=1)[0] for _ in range(config.world_size[0])] for _ in range(config.world_size[1])]
+        self.grid[0][0] = 0  # ensure starting position is walkable
+        self.grid[config.world_size[1]-1][config.world_size[0]-1] = 0  # ensure goal position is walkable
+        self.update_world_event = pygame.event.Event(config.UPDATE_WORLD)
 
     def change_grid(self, x: int, y: int):
         self.grid[y][x] = 1 - self.grid[y][x]
@@ -12,9 +16,6 @@ class TileManager:
         # get main grid
         rect = pygame.Rect(0, 0, config.world_size[0]*config.grid_size, config.world_size[1]*config.grid_size)
         rect.center = screen.get_rect().center
-
-        # get coords of top left corner of grid
-        # config.screen_offset = (rect.x, rect.y)
 
         # draw main grid background
         pygame.draw.rect(screen, "lightgrey", rect)
@@ -43,4 +44,5 @@ class TileManager:
                             self.change_grid(x, y)
                     elif event.button == 3:
                         self.grid[y][x] = 0
+                    pygame.event.post(self.update_world_event)
 

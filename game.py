@@ -1,16 +1,17 @@
 from tilemanager import *
 from character import *
 from goal import *
+import config
 
 tile_manager = TileManager()
 character = Character(0, 0)
-goal = Goal(15, 12)
+goal = Goal(config.world_size[0] - 1, config.world_size[1] - 1)
+character.bfs((goal.x, goal.y), tile_manager.grid)
 
 def handle_events(event):
     goal.handle_click(event)
     tile_manager.handle_click(event, (goal.x, goal.y))
-    if event.type == pygame.KEYDOWN:
-        if event.key == pygame.K_SPACE:
+    if event.type == config.UPDATE_WORLD:
             character.bfs((goal.x, goal.y), tile_manager.grid)
 
 def functionality():

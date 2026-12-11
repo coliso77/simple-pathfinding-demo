@@ -109,45 +109,11 @@ def a_star(start, goal, grid):
 
     return []  # no path found
 
-def dijkstra(start, goal, grid):
-    open_set = {start}
-    came_from = {start: None}
-    g_score = {start: 0}
-
-    while open_set:
-        current = min(open_set, key=lambda x: g_score.get(x, float('inf')))
-
-        if current == goal:
-            # reconstruct path
-            path = []
-            while current is not None:
-                path.append(current)
-                current = came_from[current]
-            return path[::-1]  # return reversed path
-
-        open_set.remove(current)
-
-        directions = [(-1, 0), (1, 0), (0, -1), (0, 1)]  # left, right, up, down
-        directions = random.sample(directions, len(directions))  # shuffle directions to add randomness
-        for dx, dy in directions:
-            neighbor = (current[0] + dx, current[1] + dy)
-
-            if 0 <= neighbor[0] < config.world_size[0] and 0 <= neighbor[1] < config.world_size[1]:
-                if grid[neighbor[1]][neighbor[0]] == 0:
-                    tentative_g_score = g_score[current] + 1
-
-                    if tentative_g_score < g_score.get(neighbor, float('inf')):
-                        came_from[neighbor] = current
-                        g_score[neighbor] = tentative_g_score
-                        open_set.add(neighbor)
-
-    return []  # no path found
-
 class Pathfinder:
-    types = {"BFS": bfs, "DFS": dfs, "A*": a_star, "Dijkstra": dijkstra}
+    types = {"BFS": bfs, "DFS": dfs, "A*": a_star}
 
     def __init__(self):
-        self.type = "Dijkstra"
+        self.type = "BFS"
 
     def find_path(self, start, goal, grid):
         return Pathfinder.types[self.type](start, goal, grid)

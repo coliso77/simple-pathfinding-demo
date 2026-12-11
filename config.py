@@ -18,3 +18,23 @@ def convert_ptg(pixel_x, pixel_y) -> type[tuple[int, int]]:
     grid_x = (pixel_x - screen_offset[0]) // grid_size
     grid_y = (pixel_y - screen_offset[1]) // grid_size
     return round(grid_x), round(grid_y)
+
+UI_THEME = {
+    "#info_badge": {
+        "misc": {"shape": "ellipse", "border_width": "1", "shadow_width": "0"},
+        "colours": {
+            "normal_bg": "#364156",
+            "hovered_bg": "#4f7cac",
+            "normal_text": "#f4f7ff",
+            "normal_border": "#9fb4d8",
+        },
+    },
+    "#info_popup": {
+        "misc": {"border_width": "1", "padding": "8,6"},
+        "colours": {
+            "dark_bg": "#1a202c",
+            "normal_text": "#edf2f7",
+            "normal_border": "#63b3ed",
+        },
+    },
+}

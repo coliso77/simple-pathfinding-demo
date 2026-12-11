@@ -7,7 +7,7 @@ import config
 # pygame setup
 pygame.init()
 screen = pygame.display.set_mode((config.res_x, config.res_y))
-manager = pygame_gui.UIManager((config.res_x, config.res_y))
+manager = pygame_gui.UIManager((config.res_x, config.res_y), theme_path=config.UI_THEME)
 clock = pygame.time.Clock()
 running = True
 

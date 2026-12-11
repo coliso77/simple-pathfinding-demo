@@ -14,13 +14,7 @@ def init_game(manager):
     goal = Goal(config.world_size[0] - 1, config.world_size[1] - 1)
     character.update_path((goal.x, goal.y), tile_manager.grid)
 
-    options = Pathfinder.get_available_algorithms()
-    ui = UI(manager, pygame_gui.elements.UIDropDownMenu(
-        options_list=options,
-        starting_option=options[0],
-        relative_rect=pygame.Rect((10, 10), (200, 38)),
-        manager=manager,
-    ))
+    ui = UI(manager)
 
 def handle_events(event):
     if ui.process_events(event, pathfinder):
@@ -34,7 +28,7 @@ def handle_events(event):
 def functionality(dt):
     character.move()
     
-    ui.update(dt)
+    ui.update(dt, pathfinder)
 
 def render(screen):
     screen.fill("purple")
